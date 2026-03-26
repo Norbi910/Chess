@@ -1,6 +1,8 @@
-package pieces;
+package Pieces;
 
-import board.Board;
+import Util.Coordinate;
+import Util.Delta;
+import GameLogic.Board;
 
 /**
  * Ló bábutípus osztálya.
@@ -12,25 +14,16 @@ public class Knight extends Piece{
      * @param y A bábu y koordinátája.
      * @param color A bábu színe.
      */
-    public Knight(int x, int y, COLOR color) {
-        super(x, y, color, (color == COLOR.WHITE)
+    public Knight(Util.COLOR color) {
+        super( color, (color == Util.COLOR.WHITE)
                 ? "Assets/white-knight.png"
                 : "Assets/black-knight.png");
+        canJump = true;
     }
-    /**
-     * Ellenörzi, hogy a tervezett lépés szabályos-e.
-     * @param targetX célpont x koordinátája.
-     * @param targetY célpont y koordinátája.
-     * @param board ezen a táblán.
-     * @return Igaz, ha szabályos.
-     */
+
     @Override
-    public boolean isValid(int targetX, int targetY, Board board) {
-        Delta delta = new Delta(getX(), getY(), targetX, targetY);
-        if ((getX() == targetX && getY() == targetY) || board.getPieceAt(targetX, targetY).getColor() == getColor()) return false; // if same square or ally piece
-        return ((Math.abs(delta.getX()) == 1 && Math.abs(delta.getY()) == 2) ||
-                (Math.abs(delta.getX()) == 2 && Math.abs(delta.getY()) == 1));
-
+    public boolean isMoveValid(Coordinate delta, Piece target) {
+        return ((Math.abs(delta.x) == 1 && Math.abs(delta.y) == 2) ||
+                (Math.abs(delta.x) == 2 && Math.abs(delta.y) == 1));
     }
-
 }

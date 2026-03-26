@@ -1,8 +1,8 @@
 package tests;
 
-import board.AI;
-import board.ChessBoardPanel;
-import board.FENString;
+import GameLogic.AI;
+import View.ChessBoardPanel;
+import Util.FENString;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;

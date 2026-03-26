@@ -1,8 +1,8 @@
 package tests;
 
-import board.ChessBoardPanel;
-import board.FENString;
-import pieces.*;
+import View.ChessBoardPanel;
+import Util.FENString;
+import Pieces.*;
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,7 +19,7 @@ public class PieceTest {
     void testSetCoords() {
         int newX = 5;
         int newY = 6;
-        piece.setCoords(newX, newY);
+        piece.setPosition(newX);
         assertTrue(newX == piece.getX() && newY == piece.getY());
     }
     @Test

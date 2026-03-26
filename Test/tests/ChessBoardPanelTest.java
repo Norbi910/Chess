@@ -1,12 +1,11 @@
 package tests;
 
-import board.Board;
-import board.ChessBoardPanel;
-import board.FENString;
-import pieces.King;
-import pieces.None;
-import pieces.Piece;
-import pieces.Rook;
+import GameLogic.Board;
+import View.ChessBoardPanel;
+import Util.FENString;
+import Pieces.King;
+import Pieces.Piece;
+import Pieces.Rook;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,7 +17,7 @@ class ChessBoardPanelTest{
     void setUp() {
         chessBoardPanel = new ChessBoardPanel(false, new FENString("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq"));
     }
-    @Test// Test if the chess board is initialized correctly
+    @Test// Test if the chess GameLogic is initialized correctly
     void testInitialization() {
         assertNotNull(chessBoardPanel);
         assertNotNull(ChessBoardPanel.chessBoard);
@@ -51,7 +50,7 @@ class ChessBoardPanelTest{
         Piece targetPiece = chessBoardPanel.getPieceAt(targetX, targetY);
 
         chessBoardPanel.turn(x, y, targetX, targetY);
-        // Check if the pieces remain in their initial positions
+        // Check if the Pieces remain in their initial positions
         assertEquals(initialPiece, chessBoardPanel.getPieceAt(x, y));
         assertEquals(targetPiece, chessBoardPanel.getPieceAt(targetX, targetY));
     }
@@ -118,7 +117,7 @@ class ChessBoardPanelTest{
         int targetY = 2;
         Board copyBoard = new FENString(ChessBoardPanel.chessBoard).FENToBoard();
         assertTrue(chessBoardPanel.moveCheckGoBack(selectedX, selectedY, targetX, targetY)); //checks if planned move leaves us in check
-        //But it does not move any pieces
+        //But it does not move any Pieces
         for (int x = 0; x < 8; x++) {
             for (int y = 0; y < 8; y++) {
                 Piece newPiece = chessBoardPanel.getPieceAt(x, y);

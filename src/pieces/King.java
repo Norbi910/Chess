@@ -1,11 +1,12 @@
-package pieces;
+package Pieces;
 
-import board.Board;
+import Util.Coordinate;
+import Util.Delta;
+import GameLogic.Board;
 /**
  * Király bábutípus osztálya.
  */
 public class King extends Piece{
-    private boolean canCastle = true;
     /**
      * King konstruktora, a kép utját a szín alappján állítja be.
      * A canCastle változó eltárolja, tud-e sáncolni.
@@ -13,8 +14,8 @@ public class King extends Piece{
      * @param y A bábu y koordinátája.
      * @param color A bábu színe.
      */
-    public King(int x, int y, COLOR color) {
-        super(x, y, color, (color == COLOR.WHITE)
+    public King(Util.COLOR color) {
+        super(color, (color == Util.COLOR.WHITE)
                 ? "Assets/white-king.png"
                 : "Assets/black-king.png");
     }
@@ -28,13 +29,9 @@ public class King extends Piece{
      */
 
     @Override
-    public boolean isValid(int targetX, int targetY, Board board) {
-        if(!super.isValid(targetX, targetY, board)) return false;
-        Delta delta = new Delta(getX() ,getY(), targetX, targetY);
-        if(Math.abs(delta.getX()) == 2 && delta.getY() == 0 && canCastle){
-            return Castle(targetX, targetY, board);
-        }
-        return(Math.abs(delta.getX()) <= 1 && Math.abs(delta.getY()) <=1); // both the x and y coords are less than 1 means it can only step to a neighbouring square
+    public boolean isMoveValid(Coordinate delta, Piece piece) {
+        if(Math.abs(delta.x) == 2 && delta.y == 0 && !hasMoved()) return true; // TODO check castle
+        return(Math.abs(delta.x) <= 1 && Math.abs(delta.y) <=1); // both the x and y coords are less than 1 means it can only step to a neighbouring square
     }
 
     /**
@@ -87,16 +84,7 @@ public class King extends Piece{
         }
         return true;
     }
-    /**
-     * Mozgatja a Bábut, a megadott (targetX, targetY) koorrdinátákra.
-     * Hamisra állítja a canCastlet.
-     * @param board ezen a táblán.
-     */
-    @Override
-    public void moveTo(int targetX, int targetY, Board board) {
-        super.moveTo(targetX, targetY, board);
-        canCastle = false;
-    }
+
 
     /**
      * Megnézi, hogy ez a király sakkban van-e.
